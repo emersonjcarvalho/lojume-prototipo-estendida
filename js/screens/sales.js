@@ -269,7 +269,8 @@
         var rit = sale.exchangeInfo.returnedItems[r];
         retRows +=
           '<div class="list-item">' +
-            '<div class="stack-xs">' +
+            window.ProductArt.thumb(rit.productSlug || rit.productName, rit.color, 'product-thumb--sm') +
+            '<div class="stack-xs" style="flex:1;margin-left:10px;">' +
               '<span class="font-bold">' + esc(rit.productName + ' · ' + rit.color + ' · ' + rit.size) + '</span>' +
               '<span class="text-xs text-muted">' +
                 esc(t('pos.unitTimesQty', { qty: rit.qty, price: store.formatMoney(rit.unitCreditCents) })) +
@@ -293,7 +294,8 @@
       var lineNet = it.qty * it.unitPriceCents - (it.discountCents || 0);
       itemRows +=
         '<div class="list-item">' +
-          '<div class="stack-xs">' +
+          window.ProductArt.thumb(it.productSlug || it.productName, it.color, 'product-thumb--sm') +
+          '<div class="stack-xs" style="flex:1;margin-left:10px;">' +
             '<span class="font-bold">' + esc(it.productName + ' · ' + it.color + ' · ' + it.size) + '</span>' +
             '<span class="text-xs text-muted">' +
               esc(t('pos.unitTimesQty', { qty: it.qty, price: store.formatMoney(it.unitPriceCents) })) +
@@ -709,7 +711,8 @@
       rowsHtml +=
         '<div class="cart-line"' + (selQty > 0 ? ' style="border-color:var(--primary);background:var(--soft);"' : '') + '>' +
           '<div class="row-between" style="flex-wrap:wrap;">' +
-            '<div class="stack-xs" style="min-width:0;flex:1;">' +
+            window.ProductArt.thumb(it.productSlug || it.productName, it.color, 'product-thumb--sm') +
+            '<div class="stack-xs" style="min-width:0;flex:1;margin-left:10px;">' +
               '<span class="font-bold">' + esc(it.productName + ' · ' + it.color + ' · ' + it.size) + '</span>' +
               '<span class="text-xs text-muted">' +
                 esc(t('exchange.unitValueMeta', { price: store.formatMoney(unitCredit) })) +
@@ -860,7 +863,8 @@
       pickerHtml =
         '<div class="card stack-md">' +
           '<div class="row-between">' +
-            '<span class="font-bold" style="font-size:17px;">' + esc(activeProd.name) + '</span>' +
+            '<span class="row-wrap" style="flex-wrap:nowrap;gap:10px;align-items:center;">' + window.ProductArt.thumb(activeProd.slug, standaloneExchangeDraft.activeColor || activeProd.colors[0], 'product-thumb--lg') +
+            '<span class="font-bold" style="font-size:17px;">' + esc(activeProd.name) + '</span></span>' +
             '<span class="font-bold" style="color:var(--primary-ink);">' + esc(store.formatMoney(activeProd.priceCents)) + '</span>' +
           '</div>' +
           '<div class="stack-xs">' +
@@ -887,7 +891,8 @@
       totalCredit += ri.qty * ri.unitCreditCents;
       listHtml +=
         '<div class="list-item">' +
-          '<div class="stack-xs">' +
+          window.ProductArt.thumb(ri.productSlug || ri.productName, ri.color, 'product-thumb--sm') +
+          '<div class="stack-xs" style="flex:1;margin-left:10px;">' +
             '<span class="font-bold">' + esc(ri.productName + ' · ' + ri.color + ' · ' + ri.size) + '</span>' +
             '<span class="text-xs text-muted">' + esc(t('pos.unitTimesQty', { qty: ri.qty, price: store.formatMoney(ri.unitCreditCents) })) + '</span>' +
           '</div>' +

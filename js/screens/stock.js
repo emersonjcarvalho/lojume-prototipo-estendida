@@ -89,7 +89,8 @@
         cardsHtml +=
           '<button type="button" class="card card--interactive stack-sm" data-product-slug="' + esc(prod.slug) + '">' +
             '<div class="row-between">' +
-              '<div class="stack-xs" style="min-width:0;flex:1;">' +
+              window.ProductArt.thumb(prod.slug, prod.colors[0], 'product-thumb--lg') +
+              '<div class="stack-xs" style="min-width:0;flex:1;margin-left:12px;">' +
                 '<span class="font-bold" style="font-size:17px;">' + esc(prod.name) + '</span>' +
                 '<span class="text-xs text-muted">' +
                   esc(t('stock.colorsAndSizesMeta', { colors: prod.colors.length, sizes: sizeRange })) +
@@ -312,7 +313,8 @@
       '<div class="page-content stack-md">' +
         '<div class="card stack-xs">' +
           '<div class="row-between">' +
-            '<h1 style="font-size:22px;">' + esc(product.name) + '</h1>' +
+            window.ProductArt.thumb(product.slug, sel.color, 'product-thumb--xl') +
+            '<h1 style="font-size:22px;flex:1;margin-left:12px;">' + esc(product.name) + '</h1>' +
             '<span class="big-number" style="font-size:22px;color:var(--primary-ink);">' + esc(store.formatMoney(product.priceCents)) + '</span>' +
           '</div>' +
           '<p class="text-sm text-muted">' +
@@ -498,7 +500,9 @@
         '<div class="field">' +
           '<span class="field__label">' + esc(t('newProduct.photoLabel')) + '</span>' +
           '<button type="button" class="photo-drop-stub' + (draft.hasPhoto ? ' is-filled' : '') + '" id="np-photo-toggle">' +
-            window.UI.icon(draft.hasPhoto ? 'checkCircle' : 'camera', 22) +
+            (draft.hasPhoto
+              ? window.ProductArt.thumb(draft.name || 'peca', draft.colors[0] || '', 'product-thumb--xl')
+              : window.UI.icon('camera', 22)) +
             '<span>' + esc(draft.hasPhoto ? t('newProduct.photoAddedBtn') : t('newProduct.photoAddBtn')) + '</span>' +
           '</button>' +
         '</div>' +
@@ -801,7 +805,8 @@
         var already = Boolean(inDraftMap[p.slug]);
         rows +=
           '<button type="button" class="list-item list-item--clickable" data-pick-trip-slug="' + esc(p.slug) + '">' +
-            '<div class="stack-xs">' +
+            window.ProductArt.thumb(p.slug, p.colors[0], 'product-thumb--sm') +
+            '<div class="stack-xs" style="flex:1;margin-left:10px;">' +
               '<span class="font-bold">' + esc(p.name) + '</span>' +
               '<span class="text-xs text-muted">' +
                 esc(t('stock.totalPiecesLabel', { count: sum.totalPieces }) + ' · ' + store.formatMoney(p.priceCents)) +
@@ -992,7 +997,8 @@
         linesHtml +=
           '<div class="card stack-md" data-trip-card="' + esc(prod.slug) + '">' +
             '<div class="row-between">' +
-              '<div class="stack-xs">' +
+              window.ProductArt.thumb(prod.slug, prod.colors[0], 'product-thumb--lg') +
+              '<div class="stack-xs" style="flex:1;margin-left:12px;">' +
                 '<div class="row-wrap">' +
                   '<span class="font-bold" style="font-size:17px;">' + esc(prod.name) + '</span>' +
                   (l.isNewProduct ? window.UI.statusBadge('info', t('today.newTag'), 'plus') : '') +
@@ -1292,7 +1298,8 @@
             : window.UI.statusBadge('warn', t('restock.stockNowLow', { qty: v.currentStock }), 'alert');
           vRows +=
             '<div class="list-item">' +
-              '<div class="stack-xs">' +
+              window.ProductArt.thumb(g.product.slug, v.color, 'product-thumb--sm') +
+              '<div class="stack-xs" style="flex:1;margin-left:10px;">' +
                 '<span class="font-bold">' + esc(v.color + ' · Tam. ' + v.size) + '</span>' +
                 '<div>' + stockBadge + '</div>' +
               '</div>' +

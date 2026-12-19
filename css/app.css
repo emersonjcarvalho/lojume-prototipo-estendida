@@ -1053,7 +1053,25 @@ input[type="search"]::-webkit-search-results-decoration {
   flex-shrink: 0;
   font-weight: 700;
   font-size: 14px;
+  overflow: hidden;
+  border-radius: 12px;
 }
+
+.product-thumb > img,
+.product-thumb > svg,
+img.product-art,
+svg.product-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-thumb--sm { width: 36px; height: 36px; }
+.product-thumb--lg { width: 56px; height: 56px; }
+.product-thumb--xl { width: 96px; height: 96px; }
+.product-thumb--hero { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; }
+.product-thumb--hero > img { object-fit: contain; }
 
 /* Cart item line (C-04) */
 .cart-line {

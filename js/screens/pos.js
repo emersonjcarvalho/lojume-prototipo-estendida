@@ -264,12 +264,14 @@
           '</button>' +
           '<span class="font-bold" style="font-size:18px;color:var(--primary-ink);">' + esc(store.formatMoney(product.priceCents)) + '</span>' +
         '</div>' +
-        '<h3 style="font-size:20px;">' + esc(product.name) + '</h3>'
+        '<div class="row-wrap" style="gap:12px;flex-wrap:nowrap;align-items:center;">' + window.ProductArt.thumb(product.slug, activeColor, 'product-thumb--lg') +
+          '<h3 style="font-size:20px;">' + esc(product.name) + '</h3></div>'
       : '<div class="row-between">' +
+          '<div class="row-wrap" style="gap:12px;flex-wrap:nowrap;align-items:center;">' + window.ProductArt.thumb(product.slug, activeColor, 'product-thumb--lg') +
           '<div class="stack-xs">' +
             '<h3 style="font-size:20px;">' + esc(product.name) + '</h3>' +
             '<span class="font-bold" style="color:var(--primary-ink);">' + esc(store.formatMoney(product.priceCents)) + '</span>' +
-          '</div>' +
+          '</div></div>' +
           '<button type="button" class="icon-btn" id="gp-close-btn" aria-label="' + esc(t('nav.close')) + '">' + window.UI.icon('close', 20) + '</button>' +
         '</div>';
 
@@ -983,6 +985,7 @@
         cards +=
           '<div class="cart-line">' +
             '<div class="cart-line__top">' +
+              window.ProductArt.thumb(line.productSlug || line.productName, line.color, 'product-thumb--sm') +
               '<div class="stack-xs" style="min-width:0;flex:1;">' +
                 '<div class="cart-line__title">' + esc(line.productName + ' · ' + line.color + ' · ' + line.size) + '</div>' +
                 '<div class="cart-line__meta">' +
@@ -1173,14 +1176,15 @@
           var p = matchedProducts[mp];
           var sum = store.getProductSummary(p);
           var isAct = desktop && posUi.desktopPickerSlug === p.slug;
-          var thumbInner = isOwner ? esc(p.codePrefix) : window.UI.icon('tag', 18);
+          var thumbInner = window.ProductArt.img(p.slug, (p.colors && p.colors[0]) || '', 0);
+          var codeSmall = isOwner ? '<span class="text-xs text-muted" style="display:block;">' + esc(p.codePrefix) + '</span>' : '';
           prodCards +=
             '<button type="button" class="product-pick-card' + (isAct ? ' is-active' : '') + '" data-pos-pick-product="' + esc(p.slug) + '">' +
               '<span class="row-wrap" style="gap:12px;min-width:0;flex:1;">' +
                 '<span class="product-thumb">' + thumbInner + '</span>' +
                 '<span class="stack-xs" style="min-width:0;">' +
                   '<span class="font-bold" style="display:block;">' + esc(p.name) + '</span>' +
-                  '<span class="text-xs text-muted" style="display:block;">' + esc(t('stock.totalPiecesLabel', { count: sum.totalPieces })) + '</span>' +
+                  '<span class="text-xs text-muted" style="display:block;">' + esc(t('stock.totalPiecesLabel', { count: sum.totalPieces })) + '</span>' + codeSmall +
                 '</span>' +
               '</span>' +
               '<span class="font-bold" style="color:var(--primary-ink);flex-shrink:0;">' + esc(store.formatMoney(p.priceCents)) + '</span>' +

@@ -54,6 +54,11 @@
     return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 70;
   }
 
+  function lum(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+  }
+
   function resolve(slugOrName) {
     var raw = norm(slugOrName);
     var slug = raw.replace(/\s+/g, '-');
@@ -77,10 +82,13 @@
         '<path d="M47 40l-7 46M53 40l7 46M50 40v50M43 40l-14 46M57 40l14 46" stroke="' + d + '" stroke-width="1.2" fill="none" opacity=".7"/>';
     },
     shift: function (f, d) {
-      return '<path d="M38 14q12 8 24 0l18 12-8 14-6-4 2 52H32l2-52-6 4-8-14z" fill="' + f + '"/>' +
-        '<path d="M38 14q12 10 24 0" stroke="' + d + '" stroke-width="2" fill="none"/>' +
-        '<path d="M34 36l-6 4M66 36l6 4M50 28v14" stroke="' + d + '" stroke-width="1.2" fill="none"/>' +
-        '<path d="M33 86h34" stroke="' + d + '" stroke-width="1.4" fill="none"/>';
+      /* knee-length linen shift dress: short sleeves, A-line flare, waist tie */
+      return '<path d="M38 12q12 9 24 0l10 4 11 12-7 8-7-5-5 15 12 42H24l12-42-5-15-7 5-7-8 11-12z" fill="' + f + '"/>' +
+        '<path d="M38 12q12 10 24 0" stroke="' + d + '" stroke-width="2" fill="none"/>' +
+        '<path d="M36 43h28v6H36z" fill="' + d + '" opacity=".75"/>' +
+        '<path d="M50 46l-7-4v8zM50 46l7-4v8z" fill="' + d + '"/>' +
+        '<path d="M49 49l-3 11M51 49l3 11" stroke="' + d + '" stroke-width="1.6" fill="none"/>' +
+        '<path d="M26 84h48" stroke="' + d + '" stroke-width="1.2" fill="none" opacity=".7"/>';
     },
     sweater: function (f, d) {
       var knit = '';
@@ -153,13 +161,16 @@
     var d = shade(f, 0.18);
     var bg = '#F5F5F5';
     if (isDark(f)) d = "#555B61";
+    var light = lum(f) > 180;           /* white / off-white / sand: strengthen the outline */
+    if (lum(f) > 215) bg = '#EEF1F3';   /* very light garment: slightly darker tile */
+    var sw = light ? 3.6 : 1.4, so = light ? '.25' : '.08';
     var sz = sizePx ? ' width="' + sizePx + '" height="' + sizePx + '"' : '';
     var label = String(slugOrName == null ? '' : slugOrName).replace(/-/g, ' ') + (cn ? ' ' + cn : '');
     var shape = (G[info.type] || G.generic)(f, d);
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"' + sz +
       ' role="img" aria-label="' + esc(label) + '" class="product-art" focusable="false">' +
       '<rect width="100" height="100" fill="' + bg + '"/>' +
-      '<g stroke="#172026" stroke-opacity=".08" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">' +
+      '<g stroke="#172026" stroke-opacity="' + so + '" stroke-width="' + sw + '" stroke-linejoin="round" stroke-linecap="round">' +
       shape + '</g></svg>';
   }
 

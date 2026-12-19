@@ -55,7 +55,7 @@
 
     picker: {
       title: 'Escolha como navegar',
-      subtitle: 'Protótipo interativo da Loja Exemplo. Troque de perfil a qualquer momento no menu ou tocando 3× no logo.',
+      subtitle: 'Versão Estendida · Protótipo interativo da Loja Exemplo. Troque de perfil a qualquer momento no menu ou tocando 3× no logo.',
       jessicaName: 'Jéssica — Funcionária',
       jessicaDesc: 'Vende rápido no balcão e no WhatsApp, consulta a grade e cuida do caixa.',
       deboraName: 'Débora — Dona',

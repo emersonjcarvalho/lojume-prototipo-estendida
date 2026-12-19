@@ -1,4 +1,4 @@
-# Lojume — Beta Clickable Prototype (Task A)
+# Lojume — Clickable Prototype · Versão Estendida
 
 Responsive, self-contained web prototype of **Lojume**, a mobile-first point-of-sale and remote management app for small clothing stores in Brazil.
 
